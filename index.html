@@ -374,6 +374,19 @@ nav.scrolled {
 .proj-card h3 { font-size: 1.18rem; margin-bottom: 9px; }
 .proj-card p { font-size: 0.89rem; color: var(--text-soft); margin-bottom: 18px; flex: 1; }
 .proj-card .tags { margin-top: auto; }
+.sec-head.sub { margin-top: 100px; margin-bottom: 44px; }
+.sec-head.sub h2 { font-size: clamp(1.4rem, 3.2vw, 2.1rem); }
+.proj-year.live { color: #34d399; border-color: rgba(52, 211, 153, 0.45); }
+.proj-year.wip { color: #fbbf24; border-color: rgba(251, 191, 36, 0.45); }
+.proj-link {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 16px;
+  font-family: "Space Grotesk", sans-serif; font-size: 0.86rem; font-weight: 600;
+  color: var(--cyan); transition: gap 0.25s;
+}
+.proj-link:hover { gap: 12px; }
+@media (min-width: 1025px) {
+  .proj-grid .proj-card:nth-child(3n + 1):last-child { grid-column: 2; }
+}
 
 /* ============ EDUCATION ============ */
 .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 56px; }
@@ -641,7 +654,7 @@ footer .gradient-text { font-weight: 600; }
           <ul>
             <li>Led integration of AI pipelines into proprietary software; managed analytics for a €3M project.</li>
             <li>Built topic-modeling pipelines for niche, non-English document collections.</li>
-            <li>Applied RAG, CoT, ReAct with SOTA open-source models; fine-tuned LLM adapters via LoRA/QLoRA.</li>
+            <li>Applied RAG, CoT, ReAct with SOTA open-source models; fine-tuned &amp; quantized Camoscino, a LoRA adapter of Stambecco-13B for NER and topic extraction.</li>
             <li>Collaborated with researchers on adversarial robustness for deep learning systems.</li>
           </ul>
           <div class="tags"><span class="tag">LLMs</span><span class="tag">PEFT</span><span class="tag">Topic Modeling</span><span class="tag">Prompt Engineering</span></div>
@@ -746,6 +759,56 @@ footer .gradient-text { font-weight: 600; }
         <h3>Internal Chatbots</h3>
         <p>Deployed internal chatbots for watches, makeup products, and the MCT webapp — natural-language access to siloed content.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span></div>
+      </div>
+      <div class="proj-card reveal" style="transition-delay:0.2s" data-tilt>
+        <div class="proj-top">
+          <div class="proj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <span class="proj-year">2023</span>
+        </div>
+        <div class="proj-cat">LLM Fine-Tuning · Eustema</div>
+        <h3>Camoscino</h3>
+        <p>"Small camoscio" — a private LoRA fine-tune of Stambecco (Italian LLaMA-13B), specialized for NER and topic extraction from Italian documents and quantized for efficient inference.</p>
+        <div class="tags"><span class="tag">LoRA</span><span class="tag">PEFT</span><span class="tag">Quantization</span><span class="tag">NER</span><span class="tag">Topic Extraction</span></div>
+        <a class="proj-link" href="https://huggingface.co/mchl-labs/stambecco-13b-plus" target="_blank" rel="noopener">Base model on HF ↗</a>
+      </div>
+    </div>
+
+    <div class="sec-head sub reveal">
+      <div class="sec-eyebrow">Beyond the 9–5</div>
+      <h2>Personal <span class="gradient-text">projects</span></h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal" style="transition-delay:0.02s" data-tilt>
+        <div class="proj-top">
+          <div class="proj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <span class="proj-year live">Live · In Progress</span>
+        </div>
+        <div class="proj-cat">Digital Wellbeing Platform</div>
+        <h3>Renascent — The Sanctuary</h3>
+        <p>A behavioral-change platform helping people break free from compulsive habits and rebuild focus, discipline, and self-trust. Designed and built end-to-end as a solo project.</p>
+        <div class="tags"><span class="tag">Web App</span><span class="tag">Behavioral Science</span><span class="tag">Solo Build</span></div>
+        <a class="proj-link" href="https://renascent.bio/" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+      <div class="proj-card reveal" style="transition-delay:0.08s" data-tilt>
+        <div class="proj-top">
+          <div class="proj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 9.5v5M20 9.5v5M2 11v2M22 11v2M6.5 4v16M17.5 4v16"/></svg></div>
+          <span class="proj-year wip">Coming Soon</span>
+        </div>
+        <div class="proj-cat">Fitness App</div>
+        <h3>RhynoFit</h3>
+        <p>A gym planner app for building and tracking structured training programs — born from years of calisthenics and street lifting. Currently in development, shipping soon.</p>
+        <div class="tags"><span class="tag">In Development</span><span class="tag">Mobile-First</span></div>
+      </div>
+      <div class="proj-card reveal" style="transition-delay:0.14s" data-tilt>
+        <div class="proj-top">
+          <div class="proj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+          <span class="proj-year">Open Source</span>
+        </div>
+        <div class="proj-cat">NLP / RecSys</div>
+        <h3>Recommendation System</h3>
+        <p>Hybrid recommendation system using Doc2Vec document embeddings to classify documents and surface related content through similarity matching.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Doc2Vec</span><span class="tag">NLP</span></div>
+        <a class="proj-link" href="https://github.com/VioletRaven/Recommendation_System" target="_blank" rel="noopener">Code on GitHub ↗</a>
       </div>
     </div>
   </div>
