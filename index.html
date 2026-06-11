@@ -388,6 +388,46 @@ nav.scrolled {
   .proj-grid .proj-card:nth-child(3n + 1):last-child { grid-column: 2; }
 }
 
+/* spotlight flagship project */
+.spotlight {
+  position: relative; background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 22px; padding: 36px 34px 30px; margin-bottom: 26px;
+  backdrop-filter: blur(10px); overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.spotlight:hover { border-color: var(--border-strong); box-shadow: 0 22px 54px var(--glow-violet); }
+.spotlight::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent-grad);
+}
+.spotlight-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 18px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.spotlight-title { display: flex; gap: 16px; align-items: center; }
+.spotlight-title h3 { font-size: 1.45rem; letter-spacing: -0.4px; }
+.spotlight > p { color: var(--text-soft); font-size: 0.96rem; max-width: 760px; margin-bottom: 26px; }
+.layers { display: grid; gap: 10px; }
+.layer {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center;
+  padding: 15px 18px; border: 1px solid var(--border); border-radius: 14px;
+  background: var(--bg); transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.layer:hover { border-color: var(--violet); transform: translateX(7px); box-shadow: 0 8px 24px var(--glow-violet); }
+.layer-num {
+  font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 500;
+  width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--accent-grad); color: #fff; flex-shrink: 0;
+}
+.layer h4 { font-size: 0.97rem; margin-bottom: 2px; }
+.layer h4 span { color: var(--text-faint); font-weight: 400; font-size: 0.84rem; }
+.layer p { font-size: 0.84rem; color: var(--text-soft); }
+.layer .tags { justify-content: flex-end; max-width: 300px; }
+@media (max-width: 860px) {
+  .layer { grid-template-columns: auto 1fr; }
+  .layer .tags { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
+}
+
 /* ============ EDUCATION ============ */
 .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 56px; }
 .edu-card {
@@ -637,6 +677,7 @@ footer .gradient-text { font-weight: 600; }
           <h3>Data Scientist — Generative AI</h3>
           <div class="t-co">Metyis · Amsterdam, Netherlands</div>
           <ul>
+            <li>Architecting a five-layer enterprise AI knowledge platform (data lineage, ontology, knowledge graph, GraphRAG, agentic orchestration) for an energy sector client.</li>
             <li>Built &amp; deployed DocuTalk, a GDPR-compliant RAG chatbot with citations and source preview on Azure OpenAI.</li>
             <li>Shipped internal chatbots unlocking natural-language access to siloed enterprise content.</li>
             <li>Developed an MMM-based marketing budget optimizer with multi-million savings potential.</li>
@@ -699,6 +740,67 @@ footer .gradient-text { font-weight: 600; }
       <div class="sec-eyebrow">03 — Projects</div>
       <h2>Featured <span class="gradient-text">work</span></h2>
     </div>
+
+    <div class="spotlight reveal">
+      <div class="spotlight-head">
+        <div class="spotlight-title">
+          <div class="proj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div>
+            <div class="proj-cat">AI Platform Architecture · Energy Sector</div>
+            <h3>Enterprise AI Knowledge Platform</h3>
+          </div>
+        </div>
+        <span class="proj-year wip">2026 — In Design</span>
+      </div>
+      <p>
+        Architecting how AI safely interacts with an energy company's enterprise data —
+        owning the semantic and ontological layer and laying the foundations across the full
+        stack, from real-time telemetry ingestion to autonomous agents, in five governed layers.
+      </p>
+      <div class="layers">
+        <div class="layer reveal" style="transition-delay:0.05s">
+          <div class="layer-num">L1</div>
+          <div>
+            <h4>Ingestion Quality &amp; Lineage <span>· The Foundation</span></h4>
+            <p>Real-time industrial telemetry validated mid-stream before indexing — anomaly quarantine and full provenance tracking, so probabilistic models never consume corrupted data.</p>
+          </div>
+          <div class="tags"><span class="tag">Stream Validation</span><span class="tag">Anomaly Quarantine</span><span class="tag">Provenance Tracking</span></div>
+        </div>
+        <div class="layer reveal" style="transition-delay:0.1s">
+          <div class="layer-num">L2</div>
+          <div>
+            <h4>Semantics &amp; Ontology <span>· The Meaning</span></h4>
+            <p>Metrics and meaning governed separately from production databases — OWL/RDF ontologies with inference axioms give AI agents deterministic guardrails.</p>
+          </div>
+          <div class="tags"><span class="tag">OWL / RDF</span><span class="tag">Inference Axioms</span><span class="tag">Headless Metrics</span></div>
+        </div>
+        <div class="layer reveal" style="transition-delay:0.15s">
+          <div class="layer-num">L3</div>
+          <div>
+            <h4>Connectivity &amp; Security <span>· The Graph</span></h4>
+            <p>Siloed identity data merged into millions of first-class graph relationships, with attribute-based access control enforced at the graph edge — before data can reach a prompt.</p>
+          </div>
+          <div class="tags"><span class="tag">Property Graph</span><span class="tag">Multi-Hop Traversal</span><span class="tag">ABAC</span></div>
+        </div>
+        <div class="layer reveal" style="transition-delay:0.2s">
+          <div class="layer-num">L4</div>
+          <div>
+            <h4>RAG &amp; Information Retrieval <span>· The Pipeline</span></h4>
+            <p>Parent-child chunking with cross-encoder reranking, plus GraphRAG community clustering for fleet-wide synthesis — rich context without window bloat or relational blindness.</p>
+          </div>
+          <div class="tags"><span class="tag">Parent-Child Chunking</span><span class="tag">Cross-Encoder Reranking</span><span class="tag">GraphRAG</span></div>
+        </div>
+        <div class="layer reveal" style="transition-delay:0.25s">
+          <div class="layer-num">L5</div>
+          <div>
+            <h4>Agentic AI &amp; Orchestration <span>· The Action</span></h4>
+            <p>From passive chatbot to stateful concierge — multi-agent state machines executing code in isolated sandboxes, with deterministic human-in-the-loop approval breakpoints.</p>
+          </div>
+          <div class="tags"><span class="tag">Dynamic Tool Routing</span><span class="tag">Cyclic State Machines</span><span class="tag">Sandboxed Execution</span><span class="tag">HITL Breakpoints</span></div>
+        </div>
+      </div>
+    </div>
+
     <div class="proj-grid">
       <div class="proj-card reveal" style="transition-delay:0.02s" data-tilt>
         <div class="proj-top">
