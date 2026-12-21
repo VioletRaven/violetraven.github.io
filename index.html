@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Andrea Serrano · Data Scientist, Generative AI</title>
-<meta name="description" content="Andrea Serrano, Data Scientist at Metyis in Amsterdam. Knowledge graphs, GraphRAG, GDPR-compliant RAG and agentic AI for enterprise clients; product lead on a 440-user platform replacement. 5+ years of applied ML." />
-<meta property="og:title" content="Andrea Serrano · Data Scientist, Generative AI" />
+<title>Andrea Serrano · Lead Data Scientist, Generative AI</title>
+<meta name="description" content="Andrea Serrano, Lead Data Scientist at Metyis in Amsterdam. Knowledge graphs, GraphRAG, GDPR-compliant RAG and agentic AI for enterprise clients; product lead on a 440-user platform replacement. 5+ years of applied ML." />
+<meta property="og:title" content="Andrea Serrano · Lead Data Scientist, Generative AI" />
 <meta property="og:description" content="Knowledge graphs & GraphRAG · RAG systems · Agentic AI · Product leadership. 5+ years of applied ML." />
 <meta property="og:type" content="website" />
 <script>
@@ -28,7 +28,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230a0a14'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-weight='bold' font-size='46' fill='url(%23g)' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet" />
 <style>
 /* ============ DESIGN TOKENS ============ */
 :root {
@@ -562,9 +562,9 @@ nav.scrolled {
   .qi-phone { width: 34%; left: 33% !important; }
 }
 
-/* personal projects: two flagships full width, the rest in pairs */
+/* personal projects: three flagships full width, the rest in pairs */
 .proj-grid.personal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.proj-grid.personal > .qi, .proj-grid.personal > .rn { grid-column: 1 / -1; }
+.proj-grid.personal > .qi, .proj-grid.personal > .rn, .proj-grid.personal > .is { grid-column: 1 / -1; }
 
 /* ---- Renascent: its own world, deep night green under an eclipse ---- */
 .proj-card.rn {
@@ -594,6 +594,64 @@ nav.scrolled {
   .proj-card.rn { grid-template-columns: minmax(0, 1fr); }
   .rn-stage { min-height: 0; aspect-ratio: 16 / 9; }
   .proj-grid.personal { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- Isogi: a working miniature of the reader, in the app's own ink and blue ---- */
+.proj-card.is {
+  grid-column: 1 / -1; padding: 0; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+.is-text { padding: 30px 32px 28px; display: flex; flex-direction: column; }
+.is-text h3 { font-size: 1.5rem; letter-spacing: -0.3px; }
+.is-text p { margin-bottom: 12px; flex: none; }
+.is-text .tags { margin-top: 10px; }
+.is-seal { width: 48px; height: 48px; border-radius: 14px; border: 1px solid rgba(127, 164, 255, 0.45); }
+.is-slogan { font-family: Literata, Georgia, serif; font-size: 1.12rem; color: var(--text); margin: 0 0 14px !important; }
+.is-stage {
+  position: relative; min-height: 440px; padding: 26px 28px 22px; cursor: pointer;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+  background: #0e1116; color: #e7eaf0; font-family: Literata, "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+}
+/* the page around the word: hidden while playing, back on pause */
+.is-page {
+  overflow: hidden; font-size: 1rem; line-height: 1.65; color: #aab1c0; max-width: 34ch; width: 100%; margin: 0 auto;
+  opacity: 0; transition: opacity 0.35s ease;
+}
+.is-before { display: flex; align-items: flex-end; }
+.is-stage.paused .is-page { opacity: 1; }
+/* equal side columns keep the coloured letter on the centre line, whatever the word */
+.is-word {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline; align-content: end;
+  height: calc(1.9em + 52px); padding: 26px 0; margin: 10px 0; font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.3; white-space: pre;
+}
+.is-word::before, .is-word::after {
+  content: ""; position: absolute; left: 50%; width: 2px; height: 14px; margin-left: -1px; border-radius: 1px; background: #596273;
+}
+.is-word::before { top: 4px; }
+.is-word::after { bottom: 4px; }
+.is-word span:first-child { text-align: right; }
+.is-word b { font-weight: 600; color: #7fa4ff; }
+.is-word rt { font-size: 0.34em; color: #aab1c0; font-weight: 400; }
+.is-bar { height: 3px; border-radius: 2px; background: #252b37; overflow: hidden; margin-top: 14px; }
+.is-bar i { display: block; height: 100%; width: 100%; background: #7fa4ff; transform: scaleX(0); transform-origin: 0 50%; }
+.is-ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-family: Inter, sans-serif; }
+.is-ctrl button {
+  width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+  background: #1a2030; color: #e7eaf0; font: 500 1.2rem/1 Inter, sans-serif;
+}
+.is-ctrl button:hover { background: #262e42; }
+.is-ctrl button:focus-visible { outline: 2px solid #7fa4ff; outline-offset: 3px; }
+.is-ctrl .is-play { background: #e7eaf0; color: #0e1116; }
+.is-ctrl .is-play:hover { background: #fff; }
+.is-play svg { width: 18px; height: 18px; fill: currentColor; }
+.is-play .play, .is-stage.paused .is-play .pause { display: none; }
+.is-stage.paused .is-play .play { display: block; }
+.is-pace { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: #aab1c0; }
+.is-pace output { min-width: 5.6em; text-align: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  .proj-card.is { grid-template-columns: minmax(0, 1fr); }
+  .is-stage { min-height: 560px; padding: 22px 20px 20px; }
+  .is-page { font-size: 0.94rem; line-height: 1.6; }
 }
 
 /* spotlight flagship project */
@@ -982,11 +1040,12 @@ footer .gradient-text { font-weight: 600; }
 <section id="hero">
   <div class="container hero-grid">
   <div class="hero-content">
-    <div class="hero-eyebrow" data-i18n="hero.eyebrow">DATA SCIENTIST · GENERATIVE AI · AMSTERDAM</div>
+    <div class="hero-eyebrow" data-i18n="hero.eyebrow">LEAD DATA SCIENTIST · GENERATIVE AI · AMSTERDAM</div>
     <h1 data-i18n="hero.h1">Andrea Serrano</h1>
     <p class="hero-sub" data-i18n="hero.sub">I build enterprise AI that can show where its answers come from.</p>
     <p class="hero-desc" data-i18n="hero.desc">
-      Data Scientist at Metyis with 5+ years of applied ML: knowledge graphs and GraphRAG,
+      Lead Data Scientist at Metyis with 5+ years of applied ML, leading AI and data products
+      from first opportunity to production adoption: knowledge graphs and GraphRAG,
       GDPR-compliant RAG systems, agentic assistants, and optimization models that drive ROI.
     </p>
     <dl class="hero-now">
@@ -1054,7 +1113,8 @@ footer .gradient-text { font-weight: 600; }
     <div class="about-grid">
       <div class="about-text reveal">
         <p data-i18n="about.p1">
-          I'm a Data Scientist at <strong>Metyis</strong> in Amsterdam. Right now I'm
+          I'm a Lead Data Scientist at <strong>Metyis</strong> in Amsterdam. I shape the technical
+          direction, set engineering standards and mentor data scientists and engineers. Right now I'm
           <strong>product lead on a client-owned SaaS replacement</strong> and
           <strong>context engineer on a five-layer enterprise AI knowledge platform</strong>,
           both in the energy sector, alongside the agentic assistants, conversational AI and
@@ -1158,15 +1218,21 @@ footer .gradient-text { font-weight: 600; }
         <div class="t-card">
           <div class="t-logo"><img src="metyis_logo.png" alt="Metyis" loading="lazy"></div>
           <div class="t-date" data-i18n="exp.job1_date">FEB 2024 – PRESENT</div>
-          <h3 data-i18n="exp.job1_title">Data Scientist, Generative AI</h3>
+          <h3 data-i18n="exp.job1_title">Lead Data Scientist, Generative AI</h3>
           <div class="t-co" data-i18n="exp.job1_co">Metyis · Amsterdam, Netherlands</div>
+          <div class="t-sub" data-i18n="exp.job1_sub0">Lead role<span>Promoted Nov 2026</span></div>
+          <ul>
+            <li data-i18n="exp.job1_s1">Lead end-to-end delivery of AI and data products across GenAI, ML and automation, from spotting the opportunity to production adoption.</li>
+            <li data-i18n="exp.job1_s2">Shape the technical direction, set engineering standards, and mentor data scientists and engineers.</li>
+            <li data-i18n="exp.job1_s3">Make sure every solution is secure, maintainable and grounded in business value.</li>
+          </ul>
           <div class="t-sub" data-i18n="exp.job1_sub1">Product lead · Enterprise SaaS replacement<span>Energy client · Nov 2026 – present</span></div>
           <ul>
             <li data-i18n="exp.job1_a1">Scoping and building a client-owned replacement for a licensed transformation-management platform (six-figure annual licence): ~3,800 initiatives, 12,000 milestones and 440 users across stage gates, approvals and monthly financial reporting.</li>
             <li data-i18n="exp.job1_a2">Own the front-end design, from user journeys to a component-based design system and clickable MVP prototypes.</li>
             <li data-i18n="exp.job1_a3">Defined the target setup with the architect (low-code front end, Entra ID single sign-on, embedded Power BI/Fabric reporting, client-hosted) and planned the data migration and a rebuild that stays clear of vendor IP.</li>
           </ul>
-          <div class="t-sub" data-i18n="exp.job1_sub2">GenAI &amp; knowledge engineering</div>
+          <div class="t-sub" data-i18n="exp.job1_sub2">GenAI &amp; knowledge engineering<span>Since Feb 2024 · Data Scientist until Nov 2026</span></div>
           <ul>
             <li data-i18n="exp.job1_li1">Context engineer on a five-layer enterprise AI knowledge platform for an energy client (in development), working across most layers. Lead the context layer: an open-standard "ontology of ontologies" (OWL/RDF, SKOS, SHACL) that grounds GraphRAG and agents, with attribute-based access control and guardrails.</li>
             <li data-i18n="exp.job1_li2">Led the build-vs-buy evaluation (seven vendors, a capability framework and a gold set of business questions) and built the proof of concept end to end, connected to an AI agent through MCP. Keep the client's stakeholders updated.</li>
@@ -1503,6 +1569,36 @@ footer .gradient-text { font-weight: 600; }
           <p data-i18n="proj.p1_p2">Designed and built end to end as a solo project, with privacy designed in from the start.</p>
           <div class="tags"><span class="tag">Content Filtering</span><span class="tag">Behavioural Design</span><span class="tag">Privacy First</span><span class="tag">React</span><span class="tag">Supabase</span></div>
           <a class="proj-link" href="https://renascent.bio/" target="_blank" rel="noopener" data-i18n="proj.p1_link">Visit site ↗</a>
+        </div>
+      </div>
+      <!-- Isogi: the stage is a working miniature of the reader (script: "Isogi reader") -->
+      <div class="proj-card is reveal">
+        <div class="is-text">
+          <div class="proj-top">
+            <img class="is-seal" src="img/isogi/icon.svg" alt="" width="48" height="48" loading="lazy">
+            <div class="proj-flags">
+              <span class="proj-flag" data-i18n="proj.personal_flag">Personal project</span>
+              <span class="proj-year live" data-i18n="proj.is_year">Closed test · Android</span>
+            </div>
+          </div>
+          <div class="proj-cat" data-i18n="proj.is_cat">Mobile app · Solo build</div>
+          <h3 data-i18n="proj.is_h">Isogi</h3>
+          <p class="is-slogan" data-i18n="proj.is_slogan">Words hurry. Your eyes stay still.</p>
+          <p data-i18n="proj.is_p1">A speed-reading app that shows a text one word or short phrase at a time, always in the same spot, at the pace you choose. Pause and the page comes back around your word, so you never lose the thread.</p>
+          <p data-i18n="proj.is_p2">It opens EPUBs, PDFs and web articles, and splits Japanese and Chinese into phrases with furigana and pinyin. No account, no ads, and your texts stay on your phone.</p>
+          <p data-i18n="proj.is_p3">The name is Japanese for "hurry", from the proverb <em>isogaba maware</em>: when in a hurry, take the long way round.</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Japanese &amp; Chinese NLP</span><span class="tag">Google Play Billing</span><span class="tag">On-device</span></div>
+          <a class="proj-link" href="https://isogi.app/" target="_blank" rel="noopener" data-i18n="proj.is_link">Visit site ↗</a>
+        </div>
+        <div class="is-stage paused" id="isogi-reader" role="group" aria-label="Isogi reader demo">
+          <div class="is-page is-before"><div></div></div>
+          <div class="is-word" aria-hidden="true"></div>
+          <div class="is-page is-after"></div>
+          <div class="is-bar" aria-hidden="true"><i></i></div>
+          <div class="is-ctrl">
+            <button type="button" class="is-play" aria-label="Play"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg></button>
+            <div class="is-pace"><button type="button" data-step="-50" aria-label="Slower">−</button><output></output><button type="button" data-step="50" aria-label="Faster">+</button></div>
+          </div>
         </div>
       </div>
       <div class="proj-card reveal" style="transition-delay:0.08s">
@@ -2593,10 +2689,10 @@ footer .gradient-text { font-weight: 600; }
     "nav.day": "日常",
     "nav.contact": "お問い合わせ",
     /* hero */
-    "hero.eyebrow": "データサイエンティスト · 生成AI · アムステルダム",
+    "hero.eyebrow": "リードデータサイエンティスト · 生成AI · アムステルダム",
     "hero.h1": "Andrea Serrano",
     "hero.sub": "回答の根拠を示せるエンタープライズAIをつくっています。",
-    "hero.desc": "アムステルダムのMetyisに所属するデータサイエンティスト。ナレッジグラフとGraphRAG、GDPR準拠のRAGシステム、エージェント型アシスタント、ROIを高める最適化モデルまで、5年以上の実務的な機械学習経験があります。",
+    "hero.desc": "アムステルダムのMetyisに所属するリードデータサイエンティスト。AI・データプロダクトを、機会の発見から本番での定着までリードしています。ナレッジグラフとGraphRAG、GDPR準拠のRAGシステム、エージェント型アシスタント、ROIを高める最適化モデルまで、5年以上の実務的な機械学習経験があります。",
     "hero.lead_k": "リード",
     "hero.lead_v": "<strong>プロダクトリード</strong>：440ユーザー規模のエンタープライズ基盤を、クライアント所有のシステムへ置き換え中",
     "hero.build_k": "構築",
@@ -2611,7 +2707,7 @@ footer .gradient-text { font-weight: 600; }
     /* about */
     "about.eyebrow": "01 · 概要",
     "about.h2": "<span class=\"gradient-text\">言語モデル</span>をビジネスの成果へ",
-    "about.p1": "アムステルダムの <strong>Metyis</strong> でデータサイエンティストをしています。現在は、<strong>クライアント所有のSaaSへの置き換えプロジェクトのプロダクトリード</strong>と、<strong>5層構成のエンタープライズAIナレッジプラットフォームのコンテキストエンジニア</strong>を務めています（いずれもエネルギー業界）。並行して、エンタープライズのお客様向けにエージェント型アシスタント、対話型AI、ハイブリッド検索システムを構築しています。",
+    "about.p1": "アムステルダムの <strong>Metyis</strong> でリードデータサイエンティストをしています。技術的な方向性を定め、エンジニアリング標準を整え、データサイエンティストやエンジニアをメンタリングしています。現在は、<strong>クライアント所有のSaaSへの置き換えプロジェクトのプロダクトリード</strong>と、<strong>5層構成のエンタープライズAIナレッジプラットフォームのコンテキストエンジニア</strong>を務めています（いずれもエネルギー業界）。並行して、エンタープライズのお客様向けにエージェント型アシスタント、対話型AI、ハイブリッド検索システムを構築しています。",
     "about.p2": "私のキャリアは、臨床バイオメカニクスの研究（NASAの助成）から、<em>最優等（summa cum laude）</em> でのデータサイエンス修士号を経て、本番環境のLLMシステムへと続いています。オントロジーとナレッジグラフ、推論ワークフロー、PEFTによるファインチューニング、ビジネスROIを高める最適化アルゴリズムに取り組んできました。",
     "about.p3": "さらに、<strong>AIチームの候補者面接</strong>を担当し（アナリストからリードまで40名以上）、GAIAを通じた生成AIのイネーブルメントをリードし、修士課程の学生をメンタリングしています。優れたAIプロダクトには、それを支える優れた人材が欠かせません。",
     "about.stat1": "実務的ML経験（年）",
@@ -2639,13 +2735,17 @@ footer .gradient-text { font-weight: 600; }
     "exp.eyebrow": "02 · 経歴",
     "exp.h2": "これまでの <span class=\"gradient-text\">経歴</span>",
     "exp.job1_date": "2024年2月〜現在",
-    "exp.job1_title": "データサイエンティスト（生成AI）",
+    "exp.job1_title": "リードデータサイエンティスト（生成AI）",
     "exp.job1_co": "Metyis · オランダ、アムステルダム",
+    "exp.job1_sub0": "リード職<span>2026年11月に昇進</span>",
+    "exp.job1_s1": "生成AI、機械学習、自動化にわたるAI・データプロダクトを、機会の発見から本番での定着までエンドツーエンドでリード。",
+    "exp.job1_s2": "技術的な方向性を定め、エンジニアリング標準を策定し、データサイエンティストとエンジニアをメンタリング。",
+    "exp.job1_s3": "すべてのソリューションが安全で保守しやすく、ビジネス価値に根ざしていることを担保。",
     "exp.job1_sub1": "プロダクトリード · エンタープライズSaaSの置き換え<span>エネルギー業界のクライアント · 2026年11月〜現在</span>",
     "exp.job1_a1": "ライセンス型のトランスフォーメーション管理プラットフォーム（年間6桁のライセンス費用）を、クライアント所有のシステムへ置き換えるプロジェクトのスコープ定義と開発：約3,800件のイニシアチブ、12,000件のマイルストーン、440名のユーザーが、ステージゲート、承認、月次の財務レポートで利用。",
     "exp.job1_a2": "ユーザージャーニーから、コンポーネントベースのデザインシステム、クリック可能なMVPプロトタイプまで、フロントエンド設計を担当。",
     "exp.job1_a3": "アーキテクトとともに目標構成（ローコードのフロントエンド、Entra IDシングルサインオン、Power BI／Fabricの埋め込みレポート、クライアント側でのホスティング）を定義し、データ移行とベンダーIPに依存しない再構築を計画。",
-    "exp.job1_sub2": "生成AIとナレッジエンジニアリング",
+    "exp.job1_sub2": "生成AIとナレッジエンジニアリング<span>2024年2月から · 2026年11月まではデータサイエンティスト</span>",
     "exp.job1_li1": "エネルギー業界のクライアント向け5層エンタープライズAIナレッジプラットフォーム（開発中）のコンテキストエンジニアとして、ほぼすべての層に関与。コンテキスト層をリードし、オープン標準による「オントロジーのオントロジー」（OWL／RDF、SKOS、SHACL）でGraphRAGとエージェントを根拠づけ、属性ベースのアクセス制御とガードレールを実装。",
     "exp.job1_li2": "Build vs Buyの評価をリード（7社のベンダー、能力評価フレームワーク、ビジネス質問のゴールドセット）。MCPでAIエージェントに接続したPoCをエンドツーエンドで構築。クライアントのステークホルダーへ継続的に状況を共有。",
     "exp.job1_li3": "Azure OpenAI上で、引用と左右並列のソースプレビューを備えたGDPR準拠のRAGチャットボット「DocuTalk」を構築・展開。Dockerでコンテナ化し、Terraformでプロビジョニング。",
@@ -2774,6 +2874,14 @@ footer .gradient-text { font-weight: 600; }
     "proj.p1_slogan": "The Sanctuary",
     "proj.p1_p2": "ソロでエンドツーエンドに設計・開発。プライバシーは最初から設計に組み込んでいます。",
     "proj.p1_link": "サイトを見る ↗",
+    "proj.is_year": "クローズドテスト中 · Android",
+    "proj.is_cat": "モバイルアプリ · ソロ開発",
+    "proj.is_h": "Isogi",
+    "proj.is_slogan": "言葉は急いでも、目は動かない。",
+    "proj.is_p1": "文章を一語または短いフレーズずつ、いつも同じ場所に、自分で選んだペースで表示する速読アプリ。一時停止すると、読んでいた言葉のまわりにページが戻るので、話の流れを見失いません。",
+    "proj.is_p2": "EPUB、PDF、Web記事に対応。日本語と中国語はフレーズに区切り、ふりがなとピンインを表示します。アカウント不要、広告なし。文章は端末の外に出ません。",
+    "proj.is_p3": "名前の由来は「急ぎ」。ことわざ「急がば回れ」から取りました。",
+    "proj.is_link": "サイトを見る ↗",
     "proj.p2_year": "近日公開",
     "proj.p2_cat": "フィットネスアプリ",
     "proj.p2_h": "RhynoFit",
@@ -2833,7 +2941,7 @@ footer .gradient-text { font-weight: 600; }
   var i18nOriginals = new Map();
   i18nNodes.forEach(function (el) { i18nOriginals.set(el, el.innerHTML); });
   var ORIG_TITLE = document.title;
-  var TITLE_JA = "Andrea Serrano · データサイエンティスト、生成AI";
+  var TITLE_JA = "Andrea Serrano · リードデータサイエンティスト、生成AI";
 
   var langToggle = document.getElementById("lang-toggle");
   var langButtons = langToggle ? Array.prototype.slice.call(langToggle.querySelectorAll("button")) : [];
@@ -2866,6 +2974,87 @@ footer .gradient-text { font-weight: 600; }
   try { savedLang = localStorage.getItem("lang"); } catch (e) {}
   /* Default to English; only honor an explicit, previously-saved choice. */
   applyLang(savedLang === "ja" ? "ja" : "en");
+})();
+</script>
+
+<script>
+/* Isogi reader: plays while on screen, tap to pause and get the page back */
+(function () {
+  var stage = document.getElementById("isogi-reader");
+  if (!stage) return;
+  var root = document.documentElement;
+  var wordBox = stage.querySelector(".is-word"), before = stage.querySelector(".is-before > div"),
+      after = stage.querySelector(".is-after"), bar = stage.querySelector(".is-bar i"),
+      playBtn = stage.querySelector(".is-play"), out = stage.querySelector("output"),
+      steps = stage.querySelectorAll("[data-step]");
+  var DEMO = {
+    en: {
+      words: "Words hurry, but your eyes stay still. Each one lands in the same spot, at the pace you choose. Long words and full stops get a little more time. Tap anywhere to pause, and the page comes back around your word.".split(" "),
+      gap: " ", wpm: 300, unit: " wpm", play: "Play", pause: "Pause", slower: "Slower", faster: "Faster", label: "Isogi reader demo"
+    },
+    ja: {
+      words: "言葉は 急いでも、 目は 動かない。 いつも 同じ 場所に、 自分の ペースで、 一語ずつ。 画面を 押せば、 ページが 戻って くる。 急がば 回れ。".split(" "),
+      gap: "", wpm: 150, unit: " 文節/分", play: "再生", pause: "一時停止", slower: "遅く", faster: "速く", label: "Isogiリーダーのデモ"
+    }
+  };
+  var RUBY = { "言": "こと", "葉": "ば", "急": "いそ", "目": "め", "動": "うご", "同": "おな", "場": "ば", "所": "しょ", "自": "じ", "分": "ぶん", "一": "いち", "語": "ご", "画": "が", "面": "めん", "押": "お", "戻": "もど", "回": "まわ" };
+  var d, lang, i = 0, timer = 0, inView = false;
+  var wanted = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function pivot(w) {
+    var n = w.replace(/[.,、。]+$/, "").length;
+    if (lang === "ja") return Math.floor((n - 1) / 2);
+    return n <= 1 ? 0 : n <= 5 ? 1 : n <= 9 ? 2 : n <= 13 ? 3 : 4;
+  }
+  function ruby(t) {
+    if (lang !== "ja") return t;
+    return t.replace(/[\u4e00-\u9fff]/g, function (c) { return RUBY[c] ? "<ruby>" + c + "<rt>" + RUBY[c] + "</rt></ruby>" : c; });
+  }
+  function show() {
+    var w = d.words[i], p = pivot(w);
+    wordBox.innerHTML = "<span>" + ruby(w.slice(0, p)) + "</span><b>" + ruby(w.charAt(p)) + "</b><span>" + ruby(w.slice(p + 1)) + "</span>";
+    bar.style.transform = "scaleX(" + (i + 1) / d.words.length + ")";
+  }
+  function delay(w) {
+    var extra = /[.。]$/.test(w) ? 0.9 : /[,、]$/.test(w) ? 0.4 : 0;
+    if (w.length >= 8) extra += 0.2;
+    if (i === d.words.length - 1) extra += 3;
+    return 60000 / d.wpm * (1 + extra);
+  }
+  function tick() {
+    timer = setTimeout(function () { i = (i + 1) % d.words.length; show(); tick(); }, delay(d.words[i]));
+  }
+  function sync() {
+    clearTimeout(timer);
+    var on = wanted && inView && !document.hidden;
+    if (on) tick();
+    /* off screen it only holds its place; the page comes back when the reader pauses it */
+    stage.classList.toggle("paused", !wanted);
+    before.textContent = wanted ? "" : d.words.slice(0, i).join(d.gap);
+    after.textContent = wanted ? "" : d.words.slice(i + 1).join(d.gap);
+    playBtn.setAttribute("aria-label", wanted ? d.pause : d.play);
+    out.textContent = d.wpm + d.unit;
+  }
+  function setLang() {
+    var next = root.lang === "ja" ? "ja" : "en";
+    if (next === lang) return;
+    lang = next; d = DEMO[lang]; i = 0;
+    stage.setAttribute("aria-label", d.label);
+    steps[0].setAttribute("aria-label", d.slower);
+    steps[1].setAttribute("aria-label", d.faster);
+    show(); sync();
+  }
+  stage.addEventListener("click", function (e) {
+    var step = e.target.closest("[data-step]");
+    if (step) d.wpm = Math.min(600, Math.max(100, d.wpm + Number(step.getAttribute("data-step"))));
+    else if (e.target.closest(".is-pace")) return;
+    else wanted = !wanted;
+    sync();
+  });
+  new IntersectionObserver(function (en) { inView = en[en.length - 1].isIntersecting; sync(); }, { threshold: 0.35 }).observe(stage);
+  document.addEventListener("visibilitychange", sync);
+  new MutationObserver(setLang).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  setLang();
 })();
 </script>
 
